@@ -104,15 +104,16 @@
   }
   .tree-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 12px; border-radius: 10px; gap: 10px;
+    padding: 10px 10px; border-radius: 10px; gap: 8px;
   }
   .tree-row:hover { background: var(--surface-alt); }
-  .tree-left { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; min-width: 0; }
+  .tree-left { display: flex; align-items: flex-start; gap: 8px; flex: 1; cursor: pointer; min-width: 0; }
   .tree-chevron {
     width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
     border-radius: 6px; color: var(--text-muted); font-size: 12px; flex-shrink: 0; background: var(--surface-alt);
+    margin-top: 1px;
   }
-  .tree-name { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tree-name { font-size: 14.5px; font-weight: 600; line-height: 1.4; white-space: normal; word-break: break-word; }
   .tree-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .tree-badge {
     font-size: 12px; font-weight: 600; color: var(--text-muted);
@@ -199,6 +200,10 @@
   @media (max-width: 640px) {
     .card-box { padding: 20px 18px; border-radius: 16px; }
     .card-front { font-size: 16.5px; }
+    .tree-children { padding-left: 10px; margin-left: 6px; }
+    .tree-name { font-size: 13.5px; }
+    .enter-btn { padding: 5px 9px; font-size: 12px; }
+    .tree-badge { padding: 2px 7px; font-size: 11px; }
   }
 </style>
 </head>
