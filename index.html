@@ -170,7 +170,7 @@
     border-radius: 12px; padding: 15px 18px; direction: rtl; text-align: right;
   }
   .egy-label { font-size: 12.5px; font-weight: 800; color: var(--egy-title); margin-bottom: 6px; }
-  .egy-text { font-size: 16px; line-height: 1.8; color: var(--text); unicode-bidi: plaintext; }
+  .egy-text { font-size: 16px; line-height: 1.85; color: var(--text); direction: rtl; unicode-bidi: embed; text-align: right; }
   .atlas-fig {
     margin-top: 18px; background: var(--surface-alt); border: 1px solid var(--border);
     border-radius: 14px; padding: 12px; text-align: center;
@@ -264,6 +264,15 @@ if ('serviceWorker' in navigator) {
     const b = document.getElementById('offline-badge');
     if (b) b.textContent = '✅ محفوظ للعمل أوفلاين (Offline Ready)';
   }).catch(() => {});
+}
+
+function formatBilingual(text) {
+  if (!text) return '';
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const wrapped = escaped.replace(/[A-Za-z0-9][A-Za-z0-9\s\-\/\+\.%,():]*[A-Za-z0-9]|[A-Za-z]/g, (m) => {
+    return `<bdi dir="ltr">${m}</bdi>`;
+  });
+  return '\u200F' + wrapped;
 }
 
 function resolveMedia(html) {
@@ -407,7 +416,7 @@ function renderCard() {
       ${c.e ? `
       <div class="egy-box" id="egy-box">
         <div class="egy-label">💡 الشرح الطبي المفصل</div>
-        <div class="egy-text">${c.e}</div>
+        <div class="egy-text" dir="rtl">${formatBilingual(c.e)}</div>
       </div>` : ''}
       ${atlasHtml}
     `;
