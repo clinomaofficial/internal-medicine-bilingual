@@ -1,4 +1,4 @@
-const CACHE_NAME = 'im1-bilingual-v7';
+const CACHE_NAME = 'im1-bilingual-v8';
 const CORE_ASSETS = ['./', './index.html', './cards.json', './manifest.json'];
 
 self.addEventListener('install', (event) => {
